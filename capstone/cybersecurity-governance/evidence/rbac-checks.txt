@@ -47,3 +47,8 @@ All eight of my RBAC checks matched what I predicted before running the tests.
 My default ServiceAccount was not able to access secrets, list pods, create pods, or delete deployments. Prometheus was able to list pods and services for monitoring, but it was not able to access secrets or delete pods.
 
 Based on these results, the permissions I tested follow the principle of least privilege. I did not need to make any changes to the existing RBAC configuration.
+
+Tue Dec  1 02:45:48 AM UTC 2026
+Application ServiceAccount verification
+Expected: default
+default

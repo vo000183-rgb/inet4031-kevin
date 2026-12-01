@@ -1,0 +1,6 @@
+Tue Dec  1 02:44:57 AM UTC 2026
+Expected: All required Deploy gate checks pass
+render the Prometheus chart	fail	9s	https://github.com/vo000183-rgb/inet4031-kevin/actions/runs/46559686498/job/142344636636	
+fmt and validate	pass	9s	https://github.com/vo000183-rgb/inet4031-kevin/actions/runs/46559686184/job/142343639406	
+security scan	pass	34s	https://github.com/vo000183-rgb/inet4031-kevin/actions/runs/46559686498/job/142344639708	
+tofu fmt and validate	pass	11s	https://github.com/vo000183-rgb/inet4031-kevin/actions/runs/46559686498/job/142344638414	
