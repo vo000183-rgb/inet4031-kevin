@@ -135,3 +135,93 @@ For this capstone, I decided to keep my existing Flask incident tracker instead 
 Based on my first scans, there are already some vulnerabilities and configuration issues that I can look into. I plan to review those findings and make security improvements while keeping the application working the same way.
 
 I'm also keeping the five original success criteria, so I won't be replacing any of them.
+
+## Week 12 - Image Vulnerability Remediation
+
+### Trivy Image Scan
+
+In Week 11, I used Trivy to scan my Docker image and found several vulnerabilities that needed to be reviewed. This week, I wanted to see which of those vulnerabilities could be fixed without making changes to my existing Flask incident tracker.
+
+I pulled a newer version of the Python base image, rebuilt my application, and tagged the new image as `week-4-web:v3`.
+
+Commands:
+
+- `docker pull python:3.12-slim`
+- `docker compose -f week-4/docker-compose.yml build web`
+- `docker tag week-4-web:latest week-4-web:v3`
+
+### Troubleshooting
+
+When I first tried rebuilding my Docker image, I ran into an SSL certificate error. After checking the date and time on my Ubuntu VM, I found that the system clock was incorrect.
+
+I restarted NTP synchronization to correct the time and was able to successfully rebuild my Docker image.
+
+Since my system clock was incorrect, the timestamp from my first Trivy scan does not reflect the actual date and time when I ran it.
+
+Commands:
+
+- `timedatectl status`
+- `sudo timedatectl set-ntp false`
+- `sudo timedatectl set-ntp true`
+
+### Before and After Scan Results
+
+I used Trivy again to scan my updated Docker image and see if the number of vulnerabilities decreased.
+
+Since Trivy updated its vulnerability database, I also rescanned my original v2 image so that both images were checked using the same database.
+
+Commands:
+
+- `trivy image --scanners vuln --format json --output capstone/cybersecurity-governance/evidence/trivy-image-before.json week-4-web:v2`
+- `trivy image --scanners vuln --format json --output capstone/cybersecurity-governance/evidence/trivy-image-after.json week-4-web:v3`
+- `trivy image --scanners vuln --skip-db-update --format json --output capstone/cybersecurity-governance/evidence/trivy-image-before-rescan.json week-4-web:v2`
+
+| Measurement | Before (v2) | After (v3) |
+|---|---|---|
+| Debian version | 13.7 | 13.8 |
+| HIGH and CRITICAL findings | 61 | 54 |
+| Findings with available fixes | 8 | 1 |
+| Findings without listed fixes | 53 | 53 |
+
+After updating my Docker image, the number of HIGH and CRITICAL findings decreased by 7, which is about an 11.5% decrease. The number of findings with available fixes also decreased from 8 to 1.
+
+I saved the results in:
+
+- `evidence/trivy-image-before.json`
+- `evidence/trivy-image-before-rescan.json`
+- `evidence/trivy-image-after.json`
+
+### Remaining Vulnerabilities
+
+There is still one HIGH vulnerability with an available fix, which is CVE-2026-124851 in the libzstd1 package.
+
+There are also 53 findings that do not have fixes listed in the scan report. I will need to review these findings and document the remaining risks in my risk register.
+
+### Kubernetes Image Update
+
+Similar to what I did in previous weeks, I imported my new Docker image into k3s and kept the previous image in case I needed to roll back.
+
+Commands:
+
+- `docker save week-4-web:v3 -o /tmp/web-v3.tar`
+- `sudo k3s ctr images import /tmp/web-v3.tar`
+- `rm /tmp/web-v3.tar`
+- `sudo k3s crictl images | grep week-4-web`
+
+I checked to make sure both v2 and v3 were available in k3s.
+
+### OpenTofu Configuration
+
+I updated my `week-5/web.tf` file to use the new v3 image instead of v2.
+
+I then checked my OpenTofu configuration to make sure the changes were valid before creating a pull request.
+
+Commands:
+
+- `tofu fmt -check`
+- `tofu validate`
+- `tofu plan`
+
+The deployment plan showed 0 resources to add, 1 to change, and 0 to destroy. This confirmed that the web deployment was the only resource that needed to be updated.
+
+I will use the same Deploy pipeline from my previous labs to deploy the updated image after all required checks pass.

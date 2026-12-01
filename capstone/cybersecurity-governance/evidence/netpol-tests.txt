@@ -1,0 +1,45 @@
+# Week 12 - NetworkPolicy Tests
+
+## NetworkPolicy Configuration
+
+During my Week 9 lab, I created a NetworkPolicy called db-clients to control which pods can communicate with my database. The purpose of my testing this week is to make sure that the NetworkPolicy is actually working as intended.
+
+## Predictions
+
+Test 1: Connection from the default namespace
+
+My prediction is that being in the same namespace as my database will not be enough to establish a connection. Since the test pod is not part of my web application or database exporter, it should not be able to connect.
+
+Expected: Blocked
+
+Test 2: Connection from the monitoring namespace
+
+My prediction is that the database will also be unreachable from a test pod in the monitoring namespace. Even though both namespaces are running within the same Kubernetes cluster, the NetworkPolicy should prevent the connection because the test pod is not an approved source.
+
+Expected: Blocked
+
+## Actual Results
+Tue Dec  1 02:28:06 AM UTC 2026
+Test 1: Connection from the default namespace
+Expected: Blocked
+10.43.27.112:5432 - no response
+command terminated with exit code 2
+Exit code: 2
+Tue Dec  1 02:29:27 AM UTC 2026
+Test 2: Connection from the monitoring namespace
+Expected: Blocked
+10.43.27.112:5432 - no response
+command terminated with exit code 2
+Exit code: 2
+
+## Test Results
+
+For both of my tests, I received a "no response" message with an exit code of 2 when trying to connect to my database. This matched the predictions I made before testing.
+
+I was able to verify that my database was accepting connections before running the tests. However, the temporary pods from both namespaces were unable to reach it. These results show that my existing NetworkPolicy is working as expected for both test cases.
+
+## Risk Identified
+
+While reviewing my NetworkPolicy, I noticed that access to my database is determined by the labels assigned to each pod. If an unauthorized pod were created in the default namespace with the same app=web label as my Flask application, it could potentially gain network access to my database.
+
+Although I did not test this specific scenario, I think it is important to document it in my risk register and consider how I could further improve my existing security configuration.
