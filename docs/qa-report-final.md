@@ -82,9 +82,11 @@ During Week 12, I continued working on the tests I planned last week. I was able
 
 **Actual Result:** I scanned my original container image and rebuilt it using a newer Python base image. When comparing both images using the same vulnerability database, I reduced the number of HIGH and CRITICAL findings from 61 to 54. I also reduced the number of findings with available fixes from 8 to 1. My updated image had no CRITICAL vulnerabilities.
 
-**Status:** Completed. Some vulnerabilities still need to be addressed, and the updated image has not been deployed yet.
+After all the required deployment checks passed, I merged PR #31 and successfully deployed my updated v3 image through my automated deployment pipeline. I verified that my web application was running and that the health endpoint returned the expected result.
 
-**Evidence:** `trivy-image-before-rescan.json` and `trivy-image-after.json`
+**Status:** Completed and successfully deployed. Some vulnerabilities still need to be addressed and are documented in my risk register.
+
+**Evidence:** `trivy-image-before-rescan.json`, `trivy-image-after.json`, and `deployment-verification.txt`
 
 ### Test 2: Exposed Secrets
 
@@ -114,17 +116,19 @@ Although the number of failed checks did not decrease, I was able to verify that
 
 ### Test 4: Kubernetes Configuration
 
-**Tool:** kube-score
+**Tools:** kube-score and kubectl
 
 **Actual Result:** I scanned my web and database deployments using kube-score. The results showed several areas that could be improved, including storage limits, security contexts, image pull policies, and read-only root filesystems.
 
 The scan also reported missing NetworkPolicies. However, my existing database NetworkPolicy was not included in the kube-score command, and I was able to verify its restrictions separately.
 
-I also reviewed my web deployment's security context and noticed that non-root execution was not enforced at the container level. I updated my OpenTofu configuration to address this issue.
+I also reviewed my web deployment's security context and noticed that non-root execution was not enforced at the container level. I updated my OpenTofu configuration to address this issue and deployed the change through my automated deployment pipeline.
 
-**Status:** Testing completed. Some configuration issues remain, and my non-root configuration change still needs to be deployed and verified.
+After deployment, I verified that both the pod and container enforced non-root execution using UID and GID 10001. I also confirmed that privilege escalation was disabled and all capabilities were dropped.
 
-**Evidence:** `kube-score-report.txt` and `workload-security.txt`
+**Status:** Non-root remediation passed. Some other Kubernetes configuration issues still need improvement.
+
+**Evidence:** `kube-score-report.txt`, `workload-security.txt`, and `workload-security-after.txt`
 
 ### Test 5: Access Permissions
 
@@ -148,10 +152,26 @@ I also reviewed my web deployment's security context and noticed that non-root e
 
 ## Week 12 Notes
 
-Throughout this week, I was able to complete all six of my planned tests and collect evidence for my control matrix. I created 15 security controls and a risk register containing 10 risks that I identified in my environment.
+Throughout this week, I was able to complete all six of my planned tests and collect evidence for my control matrix. I created 15 security controls and a risk register containing 10 risks that I identified in my environment. After completing my remediation and verifying the deployment, 14 of my controls passed and 1 failed.
 
 I also ran into an issue with my VM's system time, which prevented me from rebuilding my container image at first. After correcting the system time, I was able to rebuild and scan my updated image successfully.
 
-One issue I am still working on is the Prometheus chart check in my deployment pipeline. The check failed because of an expired token error when downloading the chart. I was able to render the chart successfully on my local VM, but I have not merged my pull request because I want all required checks to pass before deploying my changes.
+Another issue I encountered was the Prometheus chart check in my deployment pipeline. The check failed because of an expired token error when downloading the chart. I waited until all four checks passed before merging PR #31. My automated deployment then successfully updated my web application to v3 and applied my non-root security configuration without bypassing any required checks.
 
-Moving forward, I want to address the remaining security concerns, verify my updated deployment, and make my security testing process easier to repeat for future audits.
+After deployment, I verified that my application and monitoring pods were running and that my application's health endpoint returned the expected result.
+
+I noticed another clock synchronization issue when reviewing my deployment timestamps. I synchronized my system clock again before collecting my final verification evidence. Some earlier timestamps may be inaccurate, and my hardware clock still differs from my system clock.
+
+The remaining failed control is C03 because my updated container image still has one HIGH vulnerability with an available fix. I documented this finding in my risk register instead of marking the control as passed.
+
+Moving forward into Week 13, I want to make my security testing process easier to repeat, complete my security policies and documentation, and verify that my implementation can be rebuilt on a new VM.
+
+## Week 12 QA Sign-Off
+
+**Test Author:** Kevin Vo
+
+**Tester:** Kevin Vo
+
+**Date:** November 30, 2026 (CST)
+
+**Overall Result:** All six planned tests were completed. My final control matrix contains 14 passing controls and 1 failing control. The remaining security concerns are documented in my risk register and supported by saved evidence.
