@@ -71,3 +71,81 @@ I'll check our existing NetworkPolicy to see how traffic to the database is bein
 ## Week 11 Notes
 
 For Week 11, I'm starting by writing down the tests I plan to run before making any changes to the system. As I continue working on the capstone, I'll update this report with the results, any problems I find, and the evidence I collect. This will also help me keep track of what I've tested and what still needs to be done before the final audit.
+
+## Week 12 Test Results
+
+During Week 12, I continued working on the tests I planned last week. I was able to identify several security issues, make improvements to my container image, and verify the permissions and network restrictions in my Kubernetes environment.
+
+### Test 1: Container Image Security
+
+**Tool:** Trivy
+
+**Actual Result:** I scanned my original container image and rebuilt it using a newer Python base image. When comparing both images using the same vulnerability database, I reduced the number of HIGH and CRITICAL findings from 61 to 54. I also reduced the number of findings with available fixes from 8 to 1. My updated image had no CRITICAL vulnerabilities.
+
+**Status:** Completed. Some vulnerabilities still need to be addressed, and the updated image has not been deployed yet.
+
+**Evidence:** `trivy-image-before-rescan.json` and `trivy-image-after.json`
+
+### Test 2: Exposed Secrets
+
+**Tool:** Gitleaks
+
+**Actual Result:** I scanned 47 commits in my Git repository and found 6 potential leaks. After reviewing the findings, I determined that they were all related to a public GPG signing-key fingerprint in my Trivy reports. I documented why these findings were false positives.
+
+**Status:** Completed with 0 unresolved findings in the scanned commits. Another scan will be needed after my remaining changes.
+
+**Evidence:** `gitleaks-report.json` and `gitleaks-triage.md`
+
+### Test 3: Infrastructure Configuration
+
+**Tools:** Checkov and Trivy
+
+**Actual Result:** My baseline Checkov scan showed 65 passed checks and 24 failed checks. Trivy did not report any misconfigurations, but some variable values were missing during the scan. I reviewed the findings and included several of the security concerns in my risk register.
+
+**Status:** Baseline testing completed. Some configurations still need improvement and another scan.
+
+**Evidence:** `checkov-report.txt` and `trivy-config-baseline.txt`
+
+### Test 4: Kubernetes Configuration
+
+**Tool:** kube-score
+
+**Actual Result:** I scanned my web and database deployments using kube-score. The results showed several areas that could be improved, including storage limits, security contexts, image pull policies, and read-only root filesystems.
+
+The scan also reported missing NetworkPolicies. However, my existing database NetworkPolicy was not included in the kube-score command, and I was able to verify its restrictions separately.
+
+I also reviewed my web deployment's security context and noticed that non-root execution was not enforced at the container level. I updated my OpenTofu configuration to address this issue.
+
+**Status:** Testing completed. Some configuration issues remain, and my non-root configuration change still needs to be deployed and verified.
+
+**Evidence:** `kube-score-report.txt` and `workload-security.txt`
+
+### Test 5: Access Permissions
+
+**Tool:** kubectl
+
+**Actual Result:** I performed 8 RBAC permission checks using my application's default ServiceAccount and the Prometheus ServiceAccount. All 8 results matched the predictions I made before testing. I confirmed that my application ServiceAccount did not have permission to read secrets or create pods.
+
+**Status:** Passed.
+
+**Evidence:** `rbac-checks.txt`
+
+### Test 6: Network Restrictions
+
+**Tool:** kubectl
+
+**Actual Result:** I created two temporary pods in the default and monitoring namespaces to test whether unauthorized workloads could connect to my database. Both connection attempts received no response and returned an exit code of 2. This matched my expected results and showed that my existing database NetworkPolicy blocked both tested connections.
+
+**Status:** Passed for both tested connections.
+
+**Evidence:** `netpol-tests.txt`
+
+## Week 12 Notes
+
+Throughout this week, I was able to complete all six of my planned tests and collect evidence for my control matrix. I created 15 security controls and a risk register containing 10 risks that I identified in my environment.
+
+I also ran into an issue with my VM's system time, which prevented me from rebuilding my container image at first. After correcting the system time, I was able to rebuild and scan my updated image successfully.
+
+One issue I am still working on is the Prometheus chart check in my deployment pipeline. The check failed because of an expired token error when downloading the chart. I was able to render the chart successfully on my local VM, but I have not merged my pull request because I want all required checks to pass before deploying my changes.
+
+Moving forward, I want to address the remaining security concerns, verify my updated deployment, and make my security testing process easier to repeat for future audits.
