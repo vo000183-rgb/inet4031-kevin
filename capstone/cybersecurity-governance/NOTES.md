@@ -225,3 +225,35 @@ Commands:
 The deployment plan showed 0 resources to add, 1 to change, and 0 to destroy. This confirmed that the web deployment was the only resource that needed to be updated.
 
 I will use the same Deploy pipeline from my previous labs to deploy the updated image after all required checks pass.
+
+## Week 12 Final Deployment and Verification
+
+After completing my vulnerability remediation and security configuration changes, I waited for all four pull request checks to pass before merging PR #31. My automated deployment pipeline successfully applied my OpenTofu changes and updated my web application from v2 to v3.
+
+I verified that my web deployment successfully rolled out and that all application and monitoring pods were running. I also checked my application's health endpoint, which returned `{"status":"ok"}`.
+
+After reviewing my updated security context, I confirmed that both the pod and container enforced non-root execution using UID and GID 10001. Privilege escalation was disabled, and all capabilities were dropped.
+
+I also corrected another clock synchronization issue on my VM before collecting my final deployment evidence. Some earlier timestamps may be inaccurate because of this issue.
+
+### Final Week 12 Results
+
+- 15 security controls documented
+- 14 controls passed and 1 failed
+- 10 risks documented in my risk register
+- HIGH and CRITICAL image findings reduced from 61 to 54
+- Findings with available fixes reduced from 8 to 1
+- 0 CRITICAL image vulnerabilities
+- 0 unresolved secrets in the scanned Git history
+- All 8 RBAC checks matched my predictions
+- Both unauthorized database connection tests were blocked
+- All 4 pull request checks passed
+- Automated deployment completed successfully
+
+### Final Deployment Evidence
+
+- `evidence/deploy-gate-passed.txt`
+- `evidence/deployment-verification.txt`
+- `evidence/workload-security-after.txt`
+
+My remaining failed control is C03 because there is still one HIGH vulnerability with an available fix. I documented this issue under R02 in my risk register. I also kept my original scan reports and failed test results so I can show what changed throughout my remediation process.

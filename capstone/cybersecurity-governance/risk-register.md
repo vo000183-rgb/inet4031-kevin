@@ -80,25 +80,25 @@ My Flask application currently uses the default ServiceAccount. Although my RBAC
 
 ### R07 - Deployment Issues
 
-When I tried deploying my updated Docker image this week, one of my GitHub Actions checks failed because it could not download the Prometheus chart. Problems like this could delay security updates from being deployed.
+When I tried deploying my updated Docker image this week, one of my GitHub Actions checks failed because it could not download the Prometheus chart. I waited until all four checks passed before merging PR #31. My automated deployment completed successfully, but similar issues could delay future security updates.
 
 - Likelihood: 3
 - Impact: 4
 - Risk Score: 12
 - Owner: Sam Whitfield
-- Treatment: Reduce by troubleshooting failed checks before merging changes.
-- Evidence: GitHub Pull Request #31
+- Treatment: Reduce by troubleshooting failed checks and verifying that all required checks pass before merging changes.
+- Evidence: GitHub Pull Request #31, `evidence/deploy-gate-checks.txt`, and `evidence/deploy-gate-passed.txt`
 
 ### R08 - Incorrect System Time
 
-While rebuilding my Docker image, I ran into an issue where the date and time on my Ubuntu VM were incorrect. I was able to fix this, but it also affected the timestamp of my first Trivy scan.
+While rebuilding my Docker image, I ran into an issue where the date and time on my Ubuntu VM were incorrect. This affected the timestamp of my first Trivy scan and prevented my image from building at first. I also noticed another clock synchronization issue after deployment. I synchronized my system clock again before collecting my final evidence, but my hardware clock still differs from my system clock.
 
 - Likelihood: 2
 - Impact: 3
 - Risk Score: 6
 - Owner: Elena Brandt
-- Treatment: Reduce by checking my system time before collecting evidence.
-- Evidence: `NOTES.md` under Week 12 Troubleshooting
+- Treatment: Reduce by verifying that my system clock is synchronized before running security scans and collecting audit evidence.
+- Evidence: `NOTES.md` and `evidence/deployment-verification.txt`
 
 ### R09 - Missing Liveness Probes
 
