@@ -28,3 +28,23 @@ I looked into the affected lines and found that they contained the same GPG sign
 - Unresolved findings: 0
 
 I classified all six findings as false positives based on my review. I will keep my original scan report as evidence so the findings and my reasoning can be reviewed later.
+
+## Week 12 Final Rescan
+
+I ran Gitleaks again on December 1, 2026, at 03:10 UTC after completing my additional Week 12 documentation and security tests.
+
+The commit at the time of my scan was `fb302f1c585555e49c37ebacd78666bcc1371aaf`.
+
+My final scan results were:
+
+- Commits scanned: 54
+- Total findings: 6
+- Previously documented false positives: 6
+- New findings: 0
+- Unresolved secrets: 0
+- Exit code: 1
+- Scan duration: 1.14 seconds
+
+I compared the findings with my previous Gitleaks report and confirmed that all six findings were the same public Python GPG signing fingerprint that I previously documented. No new findings were reported after adding my Week 12 commits.
+
+My final scan results are saved in `evidence/gitleaks-final.json`. Based on the Git history scanned, control C04 remains Pass.

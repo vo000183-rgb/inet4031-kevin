@@ -90,11 +90,13 @@ During Week 12, I continued working on the tests I planned last week. I was able
 
 **Tool:** Gitleaks
 
-**Actual Result:** I scanned 47 commits in my Git repository and found 6 potential leaks. After reviewing the findings, I determined that they were all related to a public GPG signing-key fingerprint in my Trivy reports. I documented why these findings were false positives.
+**Actual Result:** My previous Gitleaks scan covered 47 commits and detected 6 potential leaks, which I determined were false positives related to the public Python GPG signing fingerprint.
 
-**Status:** Completed with 0 unresolved findings in the scanned commits. Another scan will be needed after my remaining changes.
+After completing my additional Week 12 work, I ran Gitleaks again to check if any new sensitive information was accidentally committed. My final scan covered 54 commits and detected the same 6 false positives. There were no new findings or unresolved secrets in the scanned history.
 
-**Evidence:** `gitleaks-report.json` and `gitleaks-triage.md`
+**Status:** Pass - Completed with 0 unresolved findings in the scanned commits.
+
+**Evidence:** `gitleaks-report.json`, `gitleaks-final.json`, and `gitleaks-triage.md`
 
 ### Test 3: Infrastructure Configuration
 
