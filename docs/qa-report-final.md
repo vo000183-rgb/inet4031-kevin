@@ -100,11 +100,15 @@ During Week 12, I continued working on the tests I planned last week. I was able
 
 **Tools:** Checkov and Trivy
 
-**Actual Result:** My baseline Checkov scan showed 65 passed checks and 24 failed checks. Trivy did not report any misconfigurations, but some variable values were missing during the scan. I reviewed the findings and included several of the security concerns in my risk register.
+**Actual Result:** My original Checkov scan showed 65 passed checks and 24 failed checks. After making changes to my OpenTofu configuration, I ran both security scans again to see if there were any changes in the results.
 
-**Status:** Baseline testing completed. Some configurations still need improvement and another scan.
+My updated Checkov scan showed the same 65 passed checks and 24 failed checks. Trivy also reported 0 misconfigurations, but some variable values were still missing during the scan.
 
-**Evidence:** `checkov-report.txt` and `trivy-config-baseline.txt`
+Although the number of failed checks did not decrease, I was able to verify that my configuration changes did not increase the number of reported findings. I also included several of the remaining security concerns in my risk register.
+
+**Status:** Completed. Some infrastructure configurations still need improvement.
+
+**Evidence:** `checkov-report.txt`, `checkov-after.txt`, `trivy-config-baseline.txt`, and `trivy-config-after.txt`
 
 ### Test 4: Kubernetes Configuration
 
