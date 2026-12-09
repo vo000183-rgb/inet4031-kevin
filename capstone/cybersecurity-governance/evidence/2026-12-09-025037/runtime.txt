@@ -1,0 +1,45 @@
+Running Trivy image scan
+2026-12-09T02:50:37Z	INFO	[vulndb] Need to update DB
+2026-12-09T02:50:37Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-09T02:50:37Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+3.15 MiB / 146.20 MiB [->__________________________________________________________] 2.16% ? p/s ?10.64 MiB / 146.20 MiB [---->______________________________________________________] 7.27% ? p/s ?17.58 MiB / 146.20 MiB [------>___________________________________________________] 12.03% ? p/s ?24.92 MiB / 146.20 MiB [------->_____________________________________] 17.04% 36.29 MiB p/s ETA 3s32.19 MiB / 146.20 MiB [--------->___________________________________] 22.02% 36.29 MiB p/s ETA 3s39.69 MiB / 146.20 MiB [------------>________________________________] 27.15% 36.29 MiB p/s ETA 2s46.67 MiB / 146.20 MiB [-------------->______________________________] 31.92% 36.29 MiB p/s ETA 2s53.85 MiB / 146.20 MiB [---------------->____________________________] 36.83% 36.29 MiB p/s ETA 2s61.06 MiB / 146.20 MiB [------------------>__________________________] 41.76% 36.29 MiB p/s ETA 2s67.23 MiB / 146.20 MiB [-------------------->________________________] 45.98% 36.16 MiB p/s ETA 2s72.57 MiB / 146.20 MiB [---------------------->______________________] 49.64% 36.16 MiB p/s ETA 2s79.60 MiB / 146.20 MiB [------------------------>____________________] 54.45% 36.16 MiB p/s ETA 1s85.52 MiB / 146.20 MiB [-------------------------->__________________] 58.49% 35.79 MiB p/s ETA 1s91.08 MiB / 146.20 MiB [---------------------------->________________] 62.29% 35.79 MiB p/s ETA 1s94.44 MiB / 146.20 MiB [----------------------------->_______________] 64.59% 35.79 MiB p/s ETA 1s101.35 MiB / 146.20 MiB [------------------------------>_____________] 69.32% 35.19 MiB p/s ETA 1s105.45 MiB / 146.20 MiB [------------------------------->____________] 72.12% 35.19 MiB p/s ETA 1s111.91 MiB / 146.20 MiB [--------------------------------->__________] 76.54% 35.19 MiB p/s ETA 0s115.08 MiB / 146.20 MiB [---------------------------------->_________] 78.71% 34.39 MiB p/s ETA 0s116.97 MiB / 146.20 MiB [----------------------------------->________] 80.01% 34.39 MiB p/s ETA 0s123.99 MiB / 146.20 MiB [------------------------------------->______] 84.81% 34.39 MiB p/s ETA 0s125.87 MiB / 146.20 MiB [------------------------------------->______] 86.09% 33.33 MiB p/s ETA 0s130.66 MiB / 146.20 MiB [--------------------------------------->____] 89.37% 33.33 MiB p/s ETA 0s134.49 MiB / 146.20 MiB [---------------------------------------->___] 91.99% 33.33 MiB p/s ETA 0s134.62 MiB / 146.20 MiB [---------------------------------------->___] 92.08% 32.12 MiB p/s ETA 0s139.78 MiB / 146.20 MiB [------------------------------------------>_] 95.61% 32.12 MiB p/s ETA 0s141.44 MiB / 146.20 MiB [------------------------------------------>_] 96.74% 32.12 MiB p/s ETA 0s144.32 MiB / 146.20 MiB [------------------------------------------->] 98.71% 31.10 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 31.10 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 31.10 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 29.29 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 29.29 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 29.29 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 27.40 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 27.40 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 27.40 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 25.63 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 25.63 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 25.63 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 23.98 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 23.98 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 23.98 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 22.43 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 22.43 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 22.43 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 20.99 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 20.99 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 20.99 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 19.63 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 19.63 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 19.63 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 18.37 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 18.37 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 18.37 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 17.18 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [------------------------------------------>] 100.00% 17.18 MiB p/s ETA 0s146.20 MiB / 146.20 MiB [----------------------------------------------] 100.00% 13.07 MiB p/s 11s2026-12-09T02:50:49Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-09T02:50:49Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-09T02:50:50Z	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
+2026-12-09T02:50:51Z	INFO	Detected OS	family="debian" version="13.8"
+2026-12-09T02:50:51Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-12-09T02:50:51Z	INFO	Number of language-specific files	num=1
+2026-12-09T02:50:51Z	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-09T02:50:51Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+Running Gitleaks
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m2:50AM[0m [32mINF[0m [1m54 commits scanned.[0m
+[90m2:50AM[0m [32mINF[0m [1mscanned ~8757450 bytes (8.76 MB) in 1.6s[0m
+[90m2:50AM[0m [33mWRN[0m [1mleaks found: 12[0m
+Running Checkov
+Running Trivy config scan
+Running kube-score
+Checking tracked files
+Checking workload security
+Running RBAC checks
+Running NetworkPolicy tests
+Checking branch protection
+Checking deployment gate
+Evidence saved to capstone/cybersecurity-governance/evidence/2026-12-09-025037
+Trivy image exit code: 0
+Gitleaks exit code: 1
+Checkov exit code: 1
+Trivy config exit code: 0
+kube-score exit code: 1
+Tracked file check exit code: 1
+Branch protection check exit code: 0
+Deployment gate check exit code: 0
+
+real	1m30.105s
+user	0m15.059s
+sys	0m3.820s

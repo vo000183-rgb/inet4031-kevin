@@ -34,6 +34,22 @@ The security tool versions I used are documented in `capstone/cybersecurity-gove
 
 I create a new Ubuntu Server VM in VirtualBox using the same setup as my original VM.
 
+I use 2 CPUs, 4 GB of RAM, and a 40 GB virtual disk.
+
+I check the available disk space before installing my tools.
+
+```bash
+df -h /
+sudo vgs
+sudo lvs
+```
+
+If Ubuntu has not allocated all of the available space to my root logical volume, I extend it after confirming that the volume group has free space and that the logical volume path matches my setup.
+
+```bash
+sudo lvextend -l +100%FREE -r /dev/mapper/ubuntu--vg-ubuntu--lv
+```
+
 I configure NAT port forwarding for SSH and my application. I use port 2222 for SSH and port 8080 for my application.
 
 From my Mac terminal, I connect to my VM:
@@ -74,6 +90,12 @@ I follow the Local VM instructions and use sudo where required for installation.
 I also configure my Kubernetes access using the Week 4 instructions.
 
 I use the course's [Rebuild Guide](https://github.com/INET4031-Labs/inet4031-capstone-guide/blob/main/REBUILD.md) when setting up my new VM.
+
+During my rebuild, I used k3s v1.36.5+k3s1 to match my original VM.
+
+I encountered an AppArmor issue that prevented PostgreSQL from becoming ready. If the same issue occurs, I follow the recovery instructions in `capstone/cybersecurity-governance/REBUILD-GAPS.md`.
+
+I keep AppArmor and its kernel security restriction enabled.
 
 ### 4. Configure OpenTofu and Docker
 
@@ -148,6 +170,12 @@ I also add my backup cron job.
 ```bash
 ( crontab -l 2>/dev/null; echo "*/5 * * * * $PWD/week-9/backup.sh >> $HOME/backup.log 2>&1" ) | crontab -
 ```
+I restrict access to my deployment and backup logs.
+
+```bash
+touch ~/deploy.log ~/backup.log
+chmod 600 ~/deploy.log ~/backup.log
+```
 
 I verify that both cron jobs are configured.
 
@@ -205,13 +233,18 @@ My capstone files are located in `capstone/cybersecurity-governance/`.
 - policies/ - My three security policies.
 - evidence/ - My security scans and test results.
 - NOTES.md - My progress and troubleshooting notes.
+- REBUILD-GAPS.md - Problems I encountered during my rebuild, recovery instructions, and verification results.
 
 My QA test cases and results are documented in `docs/qa-report-final.md`.
 
 ## Known limitations
 
-My database backups, local configuration files, secrets, cron jobs, and imported container images need to be recreated on a new VM.
+My database backups, local configuration files, secrets, cron jobs, and imported container images need to be restored or recreated on a new VM.
 
 My Week 13 security scan still shows seven HIGH findings with available fixes. These findings are documented in my control matrix and risk register.
 
-I will document any missing instructions or problems I encounter during my rebuild in `capstone/cybersecurity-governance/REBUILD-GAPS.md`.
+I successfully rebuilt my environment on a separate Ubuntu VM. My evidence collection script completed in 1 minute and 30.105 seconds, and my control matrix results remained at 14 passing controls and 1 failing control.
+
+I also restarted my rebuilt VM and verified that my application, database, monitoring services, and AppArmor configuration continued to work.
+
+My rebuild problems and solutions are documented in `capstone/cybersecurity-governance/REBUILD-GAPS.md`. My rebuilt security evidence is saved in `capstone/cybersecurity-governance/evidence/2026-12-09-025037/`.

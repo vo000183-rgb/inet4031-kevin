@@ -91,3 +91,18 @@ I also scanned my newest evidence folder and found two additional false positive
 I confirmed both findings on lines 64 and 151 in `evidence/2026-12-09-002949/trivy-image.json`.
 
 My final Git history scan from this execution is saved in `evidence/2026-12-09-002949/gitleaks-report.json`.
+
+## Rebuild Verification
+
+I ran my evidence collection script again on my rebuilt Ubuntu VM.
+
+- Commits scanned: 54
+- Total findings: 12
+- Verified false positives: 12
+- Unresolved findings: 0
+
+I checked each finding against its original Git commit contents and confirmed that all 12 findings contained the same previously documented public Python GPG fingerprint.
+
+The findings were not exposed credentials or private keys. My C04 control remains passed.
+
+My rebuilt Gitleaks report is saved in `evidence/2026-12-09-025037/gitleaks-report.json`.
