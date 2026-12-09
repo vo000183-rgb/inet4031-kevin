@@ -1,6 +1,6 @@
 #!/bin/bash
 
-cd ~/inet4031-kevin || exit 1
+cd "$(dirname "${BASH_SOURCE[0]}")/../.." || exit 1
 
 # Create a new folder to save my evidence.
 timestamp=$(date -u +%Y-%m-%d-%H%M%S)
