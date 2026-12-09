@@ -166,3 +166,30 @@ I successfully rebuilt my environment on a separate Ubuntu VM and verified that 
 My control results matched those from my original VM. C03 remains failed because seven HIGH vulnerabilities still have available fixes.
 
 The local AppArmor correction is a workaround that needs to be reviewed when updating k3s or its container runtime. I did not disable the existing security restriction to resolve the deployment issue.
+
+
+## Week 14 Clean Clone Rehearsal
+
+I cloned my repository into a separate directory called `inet4031-rehearsal` on my rebuilt Ubuntu VM. While reviewing my README, RUNBOOK, and evidence collection script, I noticed that my script used a hardcoded path to my main repository.
+
+I updated my script so it automatically finds the repository it is running from. I submitted this change through PR #36, and all three required GitHub checks passed before I merged it into master.
+
+After updating my rehearsal repository, I ran my evidence collection script again.
+
+### Rehearsal Results
+
+- Evidence collection time: 1 minute and 15.307 seconds
+- Evidence files generated: 13
+- HIGH vulnerabilities: 54
+- CRITICAL vulnerabilities: 0
+- Fixable HIGH vulnerabilities: 7
+- Gitleaks: 14 verified false positives and 0 unresolved findings
+- RBAC tests: All 8 matched my expected results
+- NetworkPolicy tests: Both unauthorized database connections were blocked
+- Branch protection: Active
+- Deployment gate checks: Passed
+- Control matrix: 14 Pass and 1 Fail
+
+My rehearsal evidence was saved in `~/inet4031-rehearsal/capstone/cybersecurity-governance/evidence/2026-12-09-042854/`.
+
+I was able to collect evidence from a clean clone in under five minutes. I used my existing rebuilt VM for this rehearsal without reinstalling my tools or redeploying my application. This confirmed that my evidence collection script works from a separate clone of my repository.
