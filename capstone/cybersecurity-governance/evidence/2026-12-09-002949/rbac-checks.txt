@@ -1,0 +1,17 @@
+Wed Dec  9 12:29:55 AM UTC 2026
+Test 1: Get secrets - Expected: no
+no
+Test 2: List pods - Expected: no
+no
+Test 3: Create pods - Expected: no
+no
+Test 4: Delete deployments - Expected: no
+no
+Test 5: List pods - Expected: yes
+yes
+Test 6: List services - Expected: yes
+yes
+Test 7: Get secrets - Expected: no
+no
+Test 8: Delete pods - Expected: no
+no

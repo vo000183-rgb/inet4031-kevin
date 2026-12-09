@@ -1,0 +1,41 @@
+Running Trivy image scan
+2026-12-08T23:39:06Z	INFO	[vulndb] Need to update DB
+2026-12-08T23:39:06Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-08T23:39:06Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+47.26 KiB / 145.59 MiB [>________________________________________] 0.03% ? p/s ?47.26 KiB / 145.59 MiB [>________________________________________] 0.03% ? p/s ?2.32 MiB / 145.59 MiB [>_________________________________________] 1.59% ? p/s ?2.84 MiB / 145.59 MiB [>____________________________] 1.95% 4.66 MiB p/s ETA 30s3.91 MiB / 145.59 MiB [>____________________________] 2.69% 4.66 MiB p/s ETA 30s6.69 MiB / 145.59 MiB [->___________________________] 4.60% 4.66 MiB p/s ETA 29s8.05 MiB / 145.59 MiB [->___________________________] 5.53% 4.92 MiB p/s ETA 27s14.80 MiB / 145.59 MiB [-->________________________] 10.16% 4.92 MiB p/s ETA 26s17.13 MiB / 145.59 MiB [--->_______________________] 11.76% 4.92 MiB p/s ETA 26s21.04 MiB / 145.59 MiB [--->_______________________] 14.45% 6.00 MiB p/s ETA 20s25.93 MiB / 145.59 MiB [---->______________________] 17.81% 6.00 MiB p/s ETA 19s26.95 MiB / 145.59 MiB [---->______________________] 18.51% 6.00 MiB p/s ETA 19s32.79 MiB / 145.59 MiB [------>____________________] 22.52% 6.87 MiB p/s ETA 16s35.29 MiB / 145.59 MiB [------>____________________] 24.24% 6.87 MiB p/s ETA 16s39.26 MiB / 145.59 MiB [------->___________________] 26.96% 6.87 MiB p/s ETA 15s44.03 MiB / 145.59 MiB [-------->__________________] 30.24% 7.64 MiB p/s ETA 13s44.40 MiB / 145.59 MiB [-------->__________________] 30.49% 7.64 MiB p/s ETA 13s49.92 MiB / 145.59 MiB [--------->_________________] 34.29% 7.64 MiB p/s ETA 12s55.57 MiB / 145.59 MiB [---------->________________] 38.17% 8.39 MiB p/s ETA 10s62.07 MiB / 145.59 MiB [----------->________________] 42.63% 8.39 MiB p/s ETA 9s69.27 MiB / 145.59 MiB [------------->______________] 47.58% 8.39 MiB p/s ETA 9s76.61 MiB / 145.59 MiB [-------------->____________] 52.62% 10.11 MiB p/s ETA 6s83.10 MiB / 145.59 MiB [--------------->___________] 57.08% 10.11 MiB p/s ETA 6s90.00 MiB / 145.59 MiB [---------------->__________] 61.82% 10.11 MiB p/s ETA 5s96.73 MiB / 145.59 MiB [----------------->_________] 66.44% 11.62 MiB p/s ETA 4s103.96 MiB / 145.59 MiB [------------------>_______] 71.41% 11.62 MiB p/s ETA 3s111.20 MiB / 145.59 MiB [------------------->______] 76.38% 11.62 MiB p/s ETA 2s117.02 MiB / 145.59 MiB [-------------------->_____] 80.37% 13.05 MiB p/s ETA 2s121.01 MiB / 145.59 MiB [--------------------->____] 83.11% 13.05 MiB p/s ETA 1s128.24 MiB / 145.59 MiB [---------------------->___] 88.08% 13.05 MiB p/s ETA 1s135.37 MiB / 145.59 MiB [------------------------>_] 92.98% 14.18 MiB p/s ETA 0s141.95 MiB / 145.59 MiB [------------------------->] 97.50% 14.18 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 14.18 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 14.37 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 14.37 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 14.37 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 13.44 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 13.44 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 13.44 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 12.57 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 12.57 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 12.57 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 11.76 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 11.76 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 11.76 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 11.00 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 11.00 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 11.00 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 10.29 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 10.29 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------>] 100.00% 10.29 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------->] 100.00% 9.63 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------->] 100.00% 9.63 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------->] 100.00% 9.63 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------->] 100.00% 9.01 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------->] 100.00% 9.01 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------->] 100.00% 9.01 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------->] 100.00% 8.43 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------->] 100.00% 8.43 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------->] 100.00% 8.43 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------->] 100.00% 7.88 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------->] 100.00% 7.88 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [------------------------->] 100.00% 7.88 MiB p/s ETA 0s145.59 MiB / 145.59 MiB [----------------------------] 100.00% 11.68 MiB p/s 13s2026-12-08T23:39:20Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-08T23:39:20Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-08T23:39:20Z	INFO	Detected OS	family="debian" version="13.8"
+2026-12-08T23:39:20Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-12-08T23:39:20Z	INFO	Number of language-specific files	num=1
+2026-12-08T23:39:20Z	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-08T23:39:20Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+Running Gitleaks
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m11:39PM[0m [32mINF[0m [1m56 commits scanned.[0m
+[90m11:39PM[0m [32mINF[0m [1mscanned ~4812419 bytes (4.81 MB) in 1.54s[0m
+[90m11:39PM[0m [33mWRN[0m [1mleaks found: 6[0m
+Running Checkov
+Running Trivy config scan
+Running kube-score
+Evidence saved to capstone/cybersecurity-governance/evidence/2026-12-08-233906
+Trivy image exit code: 0
+Gitleaks exit code: 1
+Checkov exit code: 1
+Trivy config exit code: 0
+kube-score exit code: 1
+
+real	0m21.736s
+user	0m10.048s
+sys	0m2.591s

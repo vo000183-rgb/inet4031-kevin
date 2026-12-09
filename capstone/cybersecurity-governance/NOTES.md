@@ -257,3 +257,123 @@ I also corrected another clock synchronization issue on my VM before collecting 
 - `evidence/workload-security-after.txt`
 
 My remaining failed control is C03 because there is still one HIGH vulnerability with an available fix. I documented this issue under R02 in my risk register. I also kept my original scan reports and failed test results so I can show what changed throughout my remediation process.
+
+## Week 13 - Consolidation and Rebuild
+
+### Security Policies
+
+For Week 13, I started by creating three security policies for Harborlight Logistics. I wanted to document how access, vulnerabilities, and sensitive information should be managed based on the security concerns I identified during the previous weeks.
+
+I created the following files:
+
+- `policies/access-control.md`
+- `policies/vulnerability-management.md`
+- `policies/secrets-handling.md`
+
+### Automated Evidence Collection
+
+Instead of running each security scan and test individually like I did during Weeks 11 and 12, I created a script called `collect-evidence.sh`.
+
+My script runs the following checks:
+
+- Trivy image scan
+- Gitleaks repository scan
+- Checkov infrastructure scan
+- Trivy configuration scan
+- kube-score Kubernetes scan
+- Sensitive configuration file checks
+- Workload security checks
+- RBAC permission checks
+- NetworkPolicy connection tests
+- GitHub branch protection and deployment checks
+
+I wanted to make sure that each time I ran my script, the results would be saved in a new folder instead of replacing my previous evidence.
+
+My script completed in 1 minute and 14.698 seconds, which was within the five-minute requirement.
+
+### Clock Synchronization
+
+Similar to Week 12, I noticed that the system time on my Ubuntu VM was incorrect again. Before collecting my evidence, I synchronized my system clock.
+
+Commands:
+
+- `timedatectl status`
+- `sudo timedatectl set-ntp false`
+- `sudo timedatectl set-ntp true`
+- `sleep 30`
+- `timedatectl status`
+
+I confirmed that my system clock was synchronized before running my scans. However, my hardware clock still differs from my system clock.
+
+### Updated Security Scan Results
+
+After running my evidence collection script, I compared my latest results with the results I collected during Week 12.
+
+| Measurement | Week 12 | Week 13 |
+|---|---|---|
+| HIGH and CRITICAL findings | 54 | 54 |
+| CRITICAL findings | 0 | 0 |
+| Findings with available fixes | 1 | 7 |
+| Findings without listed fixes | 53 | 47 |
+| Checkov passed checks | 65 | 65 |
+| Checkov failed checks | 24 | 24 |
+| Unresolved Gitleaks findings | 0 | 0 |
+
+Although the total number of image findings stayed the same, I noticed that more findings now have available fixes. I updated my risk register to include the affected packages.
+
+My Gitleaks scan covered 56 commits and showed the same six false positives that I documented during Week 12.
+
+### Updated Control Matrix and Risk Register
+
+I updated my control matrix with the evidence collected from my script. I also checked that all 15 controls were still present and that every referenced evidence file existed.
+
+My control matrix still contains 14 passing controls and 1 failing control. C03 remains failed because there are seven HIGH findings with available fixes.
+
+I also updated my existing 10 risks to reflect my latest findings. I kept my original risk ratings and owners.
+
+### Capstone Documentation
+
+To prepare for rebuilding my environment on a new VM, I updated my RUNBOOK and created an ARCHITECTURE.md file containing a diagram of my environment.
+
+I also created a README.md file at the root of my repository. I used the instructions from my previous labs to document how to set up my environment, deploy my application, restore my database, and run my security tests.
+
+### Current Week 13 Results
+
+- 3 security policies created
+- Evidence collection script completed in 1 minute and 14.698 seconds
+- 15 security controls documented
+- 14 controls passed and 1 failed
+- 10 risks documented
+- 0 CRITICAL image vulnerabilities
+- 7 HIGH findings with available fixes
+- 0 unresolved secrets in the scanned Git history
+- All 8 RBAC checks matched my predictions
+- Both unauthorized database connection tests were blocked
+- RUNBOOK updated
+- ARCHITECTURE.md created
+- Top-level README.md created
+
+My latest evidence is saved in `evidence/2026-12-08-235145/`.
+
+My next step is to rebuild my environment on a new Ubuntu VM and see if I can bring everything back up using my repository and documentation.
+
+### Final Evidence Collection
+
+After committing my Week 13 work, I ran my evidence collection script again to make sure everything was still working.
+
+My final results were:
+
+- Script runtime: 1 minute and 12.860 seconds
+- Evidence files created: 14
+- HIGH findings: 54
+- CRITICAL findings: 0
+- Findings with available fixes: 7
+- Git commits scanned: 57
+- Gitleaks false positives: 10
+- Unresolved Gitleaks findings: 0
+- RBAC checks passed: 8 out of 8
+- Unauthorized database connections blocked: 2 out of 2
+
+I also confirmed that my web application uses the default ServiceAccount and that my security configurations are still in place.
+
+My final evidence is saved in `evidence/2026-12-09-002949/`. I updated my control matrix and risk register to reference these results.

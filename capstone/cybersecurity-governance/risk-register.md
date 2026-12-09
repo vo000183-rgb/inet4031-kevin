@@ -1,4 +1,4 @@
-# Week 12 - Risk Register
+# Week 13 - Risk Register
 
 ## Purpose
 
@@ -14,25 +14,25 @@ Each risk is given a likelihood and impact rating from 1 to 5. I calculated the 
 
 ### R01 - Remaining Image Vulnerabilities
 
-After updating my Docker image, there were still 53 HIGH or CRITICAL findings that did not have fixes listed in Trivy.
+After updating my Docker image during Week 12, there were still 53 HIGH findings that did not have fixes listed in Trivy. My Week 13 scan shows that 47 HIGH findings currently do not have available fixes.
 
 - Likelihood: 3
 - Impact: 4
 - Risk Score: 12
 - Owner: Marcus Reyes
-- Treatment: Accept temporarily and check for fixes in future scans.
-- Evidence: `evidence/trivy-image-after.json`
+- Treatment: Recommend accepting temporarily with approval from the risk owner and continue checking for fixes in future scans.
+- Evidence: `evidence/trivy-image-after.json` and `evidence/2026-12-09-002949/trivy-image.json`
 
-### R02 - Vulnerability with an Available Fix
+### R02 - Vulnerabilities with Available Fixes
 
-My second Trivy scan showed that there was still one HIGH vulnerability in the libzstd1 package that could be fixed.
+During Week 12, my Trivy scan showed that there was still one HIGH finding with an available fix in the libzstd1 package. My Week 13 scan now shows seven HIGH findings with available fixes across the libssl3t64, openssl, openssl-provider-legacy, and libzstd1 packages. These findings still need to be addressed.
 
 - Likelihood: 3
 - Impact: 4
 - Risk Score: 12
 - Owner: Sam Whitfield
-- Treatment: Reduce by updating the package and running another scan.
-- Evidence: `evidence/trivy-image-after.json`
+- Treatment: Reduce by updating the affected packages, rebuilding my Docker image, and running another scan.
+- Evidence: `evidence/trivy-image-after.json` and `evidence/2026-12-09-002949/trivy-image.json`
 
 ### R03 - Database Security Configuration
 
@@ -43,7 +43,7 @@ When reviewing my Checkov results, I noticed that my database deployment failed 
 - Risk Score: 12
 - Owner: Sam Whitfield
 - Treatment: Reduce by reviewing the failed checks and making changes to my database configuration where needed.
-- Evidence: `evidence/checkov-report.txt`
+- Evidence: `evidence/2026-12-09-002949/checkov-report.txt`
 
 ### R04 - Pod Labels and Database Access
 
@@ -54,7 +54,7 @@ My current NetworkPolicy determines which pods can access the database based on 
 - Risk Score: 15
 - Owner: Sam Whitfield
 - Treatment: Reduce by restricting who can create pods and reviewing how database access is granted.
-- Evidence: `evidence/netpol-tests.txt`
+- Evidence: `evidence/2026-12-09-002949/netpol-tests.txt`
 
 ### R05 - Limited Network Restrictions
 
@@ -65,7 +65,7 @@ Although my database has a NetworkPolicy in place, I do not have a default-deny 
 - Risk Score: 12
 - Owner: Sam Whitfield
 - Treatment: Reduce by adding more network restrictions while making sure my existing services can still communicate.
-- Evidence: `evidence/environment-checkpoint.txt` and `evidence/netpol-tests.txt`
+- Evidence: `evidence/environment-checkpoint.txt` and `evidence/2026-12-09-002949/netpol-tests.txt`
 
 ### R06 - Default ServiceAccount
 
@@ -76,7 +76,7 @@ My Flask application currently uses the default ServiceAccount. Although my RBAC
 - Risk Score: 6
 - Owner: Sam Whitfield
 - Treatment: Reduce by creating a separate ServiceAccount for my Flask application.
-- Evidence: `evidence/rbac-checks.txt`
+- Evidence: `evidence/2026-12-09-002949/rbac-checks.txt`
 
 ### R07 - Deployment Issues
 
@@ -87,18 +87,18 @@ When I tried deploying my updated Docker image this week, one of my GitHub Actio
 - Risk Score: 12
 - Owner: Sam Whitfield
 - Treatment: Reduce by troubleshooting failed checks and verifying that all required checks pass before merging changes.
-- Evidence: GitHub Pull Request #31, `evidence/deploy-gate-checks.txt`, and `evidence/deploy-gate-passed.txt`
+- Evidence: GitHub Pull Request #31, `evidence/deploy-gate-passed.txt`, and `evidence/2026-12-09-002949/deploy-gate-checks.txt`
 
 ### R08 - Incorrect System Time
 
-While rebuilding my Docker image, I ran into an issue where the date and time on my Ubuntu VM were incorrect. This affected the timestamp of my first Trivy scan and prevented my image from building at first. I also noticed another clock synchronization issue after deployment. I synchronized my system clock again before collecting my final evidence, but my hardware clock still differs from my system clock.
+While rebuilding my Docker image during Week 12, I ran into an issue where the date and time on my Ubuntu VM were incorrect. This affected my scan timestamps and prevented my image from building at first. I encountered another clock synchronization issue during Week 13. I synchronized my system clock again before running my evidence collection script, but my hardware clock still differs from my system clock.
 
 - Likelihood: 2
 - Impact: 3
 - Risk Score: 6
 - Owner: Elena Brandt
 - Treatment: Reduce by verifying that my system clock is synchronized before running security scans and collecting audit evidence.
-- Evidence: `NOTES.md` and `evidence/deployment-verification.txt`
+- Evidence: `NOTES.md`, `evidence/deployment-verification.txt`, and `evidence/2026-12-09-002949/run-info.txt`
 
 ### R09 - Missing Liveness Probes
 
@@ -109,7 +109,7 @@ Checkov reported that my web, database, and database exporter deployments did no
 - Risk Score: 9
 - Owner: Sam Whitfield
 - Treatment: Reduce by configuring and testing liveness probes for each deployment.
-- Evidence: `evidence/checkov-report.txt`
+- Evidence: `evidence/2026-12-09-002949/checkov-report.txt`
 
 ### R10 - Secrets in Environment Variables
 
@@ -120,7 +120,7 @@ Another failed Checkov check was related to how my web application and database 
 - Risk Score: 8
 - Owner: Sam Whitfield
 - Treatment: Reduce by looking into mounting Kubernetes secrets as files.
-- Evidence: `evidence/checkov-report.txt`
+- Evidence: `evidence/2026-12-09-002949/checkov-report.txt`
 
 ## Risk Review
 

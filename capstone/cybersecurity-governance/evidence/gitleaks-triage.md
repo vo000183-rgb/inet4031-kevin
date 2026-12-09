@@ -48,3 +48,46 @@ My final scan results were:
 I compared the findings with my previous Gitleaks report and confirmed that all six findings were the same public Python GPG signing fingerprint that I previously documented. No new findings were reported after adding my Week 12 commits.
 
 My final scan results are saved in `evidence/gitleaks-final.json`. Based on the Git history scanned, control C04 remains Pass.
+
+## Week 13 Gitleaks Verification
+
+Before committing my Week 13 work, I ran Gitleaks again to make sure I did not accidentally include any sensitive information in my new files.
+
+I scanned my capstone directory, README.md, and docs directory.
+
+My scan results were:
+
+- README findings: 0
+- Docs directory findings: 0
+- Capstone directory findings: 10
+- Previously documented false positives: 6
+- Additional false positives: 4
+- Unresolved secrets: 0
+
+The four additional findings came from the following files:
+
+- `evidence/2026-12-08-233906/trivy-image.json`
+- `evidence/2026-12-08-235145/trivy-image.json`
+
+I checked lines 64 and 151 in both files and confirmed that the findings were related to the same public Python GPG signing fingerprint from my previous scans.
+
+I kept all of my original evidence files since these findings were false positives and did not contain any actual secrets.
+
+## Week 13 Final Rescan
+
+After committing my Week 13 work, I ran Gitleaks again to check my updated Git history.
+
+My scan results were:
+
+- Commits scanned: 57
+- Total findings: 10
+- Previously documented false positives: 10
+- Unresolved secrets: 0
+- Exit code: 1
+- Scan duration: 1.48 seconds
+
+I also scanned my newest evidence folder and found two additional false positives related to the same public Python GPG signing fingerprint.
+
+I confirmed both findings on lines 64 and 151 in `evidence/2026-12-09-002949/trivy-image.json`.
+
+My final Git history scan from this execution is saved in `evidence/2026-12-09-002949/gitleaks-report.json`.

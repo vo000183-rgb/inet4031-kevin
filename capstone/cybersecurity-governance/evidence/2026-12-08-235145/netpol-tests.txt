@@ -1,0 +1,45 @@
+Tue Dec  8 11:51:52 PM UTC 2026
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  creationTimestamp: "2026-11-08T21:10:26Z"
+  generation: 1
+  name: db-clients
+  namespace: default
+  resourceVersion: "47951"
+  uid: e030a645-8a4e-4287-898d-40e557299a83
+spec:
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: web
+    - podSelector:
+        matchLabels:
+          app: db-exporter
+    ports:
+    - port: 5432
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app: db
+  policyTypes:
+  - Ingress
+Checking database readiness
+/var/run/postgresql:5432 - accepting connections
+Testing namespace: default
+Expected: Blocked
+pod/netpol-test-default created
+pod/netpol-test-default condition met
+10.43.27.112:5432 - no response
+command terminated with exit code 2
+Connection test exit code: 2
+pod "netpol-test-default" deleted from default namespace
+Testing namespace: monitoring
+Expected: Blocked
+pod/netpol-test-monitoring created
+pod/netpol-test-monitoring condition met
+10.43.27.112:5432 - no response
+command terminated with exit code 2
+Connection test exit code: 2
+pod "netpol-test-monitoring" deleted from monitoring namespace

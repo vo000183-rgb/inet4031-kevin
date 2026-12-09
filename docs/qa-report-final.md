@@ -175,3 +175,127 @@ Moving forward into Week 13, I want to make my security testing process easier t
 **Date:** November 30, 2026 (CST)
 
 **Overall Result:** All six planned tests were completed. My final control matrix contains 14 passing controls and 1 failing control. The remaining security concerns are documented in my risk register and supported by saved evidence.
+
+## Week 13 Test Results
+
+During Week 13, I wanted to make sure that the security tests I completed during the previous weeks could be repeated using my evidence collection script. I ran my script and compared the results with my previous findings.
+
+All of the following Week 13 evidence files are located in `capstone/cybersecurity-governance/evidence/2026-12-08-235145/`.
+
+### Test 1: Container Image Security
+
+**Tool:** Trivy
+
+**Actual Result:** My latest image scan showed 54 HIGH findings and 0 CRITICAL findings. Although the total number of findings stayed the same compared to Week 12, the number of findings with available fixes increased from 1 to 7.
+
+**Status:** Completed. C03 remains failed because there are still HIGH findings with available fixes.
+
+**Evidence:** `trivy-image.json`
+
+### Test 2: Exposed Secrets
+
+**Tool:** Gitleaks
+
+**Actual Result:** My latest Gitleaks scan covered 56 commits and detected 6 potential leaks. I compared the fingerprints with my previous scan and confirmed that they were the same false positives I documented during Week 12.
+
+**Status:** Pass - No unresolved findings in the scanned history.
+
+**Evidence:** `gitleaks-report.json`
+
+### Test 3: Infrastructure Configuration
+
+**Tools:** Checkov and Trivy
+
+**Actual Result:** My latest Checkov scan showed 65 passed checks, 24 failed checks, and 0 skipped checks. These were the same totals as my Week 12 scan. Trivy reported 0 misconfigurations, but there were still warnings about missing variable values.
+
+**Status:** Completed. Some infrastructure configurations still need improvement.
+
+**Evidence:** `checkov-report.txt` and `trivy-config-report.txt`
+
+### Test 4: Kubernetes Configuration
+
+**Tools:** kube-score and kubectl
+
+**Actual Result:** I ran kube-score again to check my web and database deployments. There are still some configurations that need improvement.
+
+I also checked my web deployment and confirmed that both the pod and container still enforce non-root execution using UID and GID 10001. Privilege escalation is disabled, and all Linux capabilities are dropped.
+
+**Status:** Non-root security checks passed. Some other configurations still need improvement.
+
+**Evidence:** `kube-score-report.txt` and `workload-security.txt`
+
+### Test 5: Access Permissions
+
+**Tool:** kubectl
+
+**Actual Result:** My evidence collection script repeated all 8 RBAC checks that I performed during Week 12. All 8 results matched my predictions. My application's default ServiceAccount still does not have permission to read secrets or create pods.
+
+**Status:** Passed.
+
+**Evidence:** `rbac-checks.txt`
+
+### Test 6: Network Restrictions
+
+**Tool:** kubectl
+
+**Actual Result:** My script created temporary pods in the default and monitoring namespaces and attempted to connect to my database. Both connection attempts received no response and returned an exit code of 2. Both temporary pods were deleted after the tests were completed.
+
+**Status:** Passed for both tested connections.
+
+**Evidence:** `netpol-tests.txt`
+
+### Test 7: Automated Evidence Collection
+
+**Tool:** collect-evidence.sh
+
+**Expected Result:** My script should run all of my security scans and verification tests, save the results in a new timestamped folder, and finish within five minutes.
+
+**Actual Result:** My script completed in 1 minute and 14.698 seconds. I verified that a new evidence folder was created and that it contained the results from my security scans and tests.
+
+**Status:** Passed.
+
+**Evidence:** `script-runtime.txt`, `run-info.txt`, and `exit-codes.txt`
+
+### Test 8: Repository and Deployment Checks
+
+**Tools:** Git and GitHub CLI
+
+**Expected Result:** Sensitive configuration files should not be tracked, my branch protection ruleset should be active, and the required deployment checks should pass.
+
+**Actual Result:** I confirmed that none of the tested sensitive configuration filenames were tracked. My protect-master ruleset was still active, and all four checks from my previous PR #31 passed.
+
+**Status:** Passed for the checks performed. My Week 13 pull request still needs to be verified.
+
+**Evidence:** `repo-file-checks.txt`, `branch-protection.txt`, and `deploy-gate-checks.txt`
+
+## Week 13 Notes
+
+Throughout this week, I was able to make my security testing process easier to repeat by creating an evidence collection script. I also updated my control matrix and risk register based on my latest results.
+
+My control matrix still contains 14 passing controls and 1 failing control. I kept C03 marked as failed because my latest image scan showed seven HIGH findings with available fixes.
+
+I also completed my three security policies, updated my RUNBOOK, and created my architecture diagram and top-level README.
+
+I still need to test my documentation and scripts on a new Ubuntu VM to make sure my environment can be rebuilt.
+
+## Week 13 QA Sign-Off
+
+**Test Author:** Kevin Vo
+
+**Tester:** Kevin Vo
+
+**Date:** December 8, 2026 (CST)
+
+**Overall Result:** My security scans and verification tests were completed on my original VM. My evidence collection script finished within five minutes, and my control matrix contains 14 passing controls and 1 failing control. My rebuild and final verification are still pending.
+
+## Week 13 Final Retest
+
+After committing my Week 13 work, I ran my evidence collection script again. My script completed in 1 minute and 12.860 seconds and created 14 evidence files.
+
+My vulnerability counts stayed the same, all 8 RBAC checks matched my predictions, and both unauthorized database connections were blocked.
+
+I also confirmed that my application uses the default ServiceAccount.
+
+My control matrix still contains 14 passing controls and 1 failing control. My final evidence is saved in `capstone/cybersecurity-governance/evidence/2026-12-09-002949/`.
+
+My rebuild on a new VM is still pending.
