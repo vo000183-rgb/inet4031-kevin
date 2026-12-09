@@ -238,4 +238,55 @@ I also maintain the following files:
 - `NOTES.md` - My progress, commands, and troubleshooting notes.
 - `docs/qa-report-final.md` - My planned tests and actual results.
 
-I will continue updating this RUNBOOK as I complete the remaining capstone requirements and prepare to rebuild my environment on a new VM.
+## Automated Evidence Collection
+
+During Week 13, I created a script to automate my security scans and verification tests instead of running each command individually.
+
+Before running my script, I need to make sure my Kubernetes environment is running, my security tools are installed, and I am authenticated with GitHub.
+
+```bash
+cd ~/inet4031-kevin/capstone/cybersecurity-governance
+time ./collect-evidence.sh
+```
+
+The script creates a new timestamped folder inside the evidence directory. It collects my Trivy, Gitleaks, Checkov, and kube-score results along with my repository, workload, RBAC, NetworkPolicy, and GitHub checks.
+
+My Week 13 timed execution finished in 1 minute and 14.698 seconds, which meets the five-minute requirement.
+
+Some scanners return a non-zero exit code when they identify security findings. I need to review the actual reports instead of assuming that every non-zero exit code means the script failed.
+
+## Reviewing Evidence
+
+After running my script, I review the generated reports and compare the results with my control matrix.
+
+If any results change, I update controls.csv and risk-register.md to reflect the current findings.
+
+My Week 13 results showed 54 HIGH findings, zero CRITICAL findings, and seven findings with available fixes. All eight RBAC tests matched my predictions, and both unauthorized database connection tests were blocked.
+
+## Recovery and Rebuild
+
+If my application stops working after a deployment, I check the deployment log, Kubernetes pods, and application health.
+
+```bash
+tail -n 50 ~/deploy.log
+kubectl get pods
+kubectl get pods -n monitoring
+kubectl describe deployment web
+kubectl logs deployment/web
+```
+
+Any lasting configuration changes need to go through my OpenTofu files and GitHub deployment pipeline.
+
+If I need to recover my database, I follow the backup and restore procedures documented in my Week 9 README.
+
+When rebuilding on a new VM, I follow the setup instructions in my repository README. I document any missing instructions or failed steps in REBUILD-GAPS.md and correct them through a pull request.
+
+## Security Policies
+
+I also maintain three security policies in the policies directory:
+
+- access-control.md
+- vulnerability-management.md
+- secrets-handling.md
+
+These policies document how I would manage access, vulnerabilities, and sensitive information within the Harborlight Logistics environment.
