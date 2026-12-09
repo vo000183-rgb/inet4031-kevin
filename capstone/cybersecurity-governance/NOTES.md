@@ -377,3 +377,40 @@ My final results were:
 I also confirmed that my web application uses the default ServiceAccount and that my security configurations are still in place.
 
 My final evidence is saved in `evidence/2026-12-09-002949/`. I updated my control matrix and risk register to reference these results.
+
+## December 8, 2026 - Final Rebuild
+
+### What I completed
+
+- Created a separate Ubuntu Server VM without removing my original VM.
+- Installed the required tools and cloned my repository.
+- Rebuilt my application, database, and monitoring services.
+- Restored my database backup and verified all 3 original tickets.
+- Recreated and verified my deployment and backup cron jobs.
+- Ran my evidence collection script on the rebuilt VM.
+- Restarted my VM and verified that my services continued to work.
+
+### Problems I encountered
+
+My new VM initially had limited root filesystem space. I extended the logical volume to use the remaining available disk space.
+
+My biggest issue was getting PostgreSQL to become ready. I found that the container runtime's AppArmor profile was blocking signals between processes. I corrected the profile without disabling AppArmor or its kernel security restriction.
+
+I documented my rebuild problems and recovery steps in REBUILD-GAPS.md.
+
+### Final results
+
+- Evidence collection runtime: 1 minute and 30.105 seconds
+- Security controls: 14 Pass and 1 Fail
+- HIGH vulnerabilities: 54
+- CRITICAL vulnerabilities: 0
+- Fixable HIGH vulnerabilities: 7
+- Unresolved Gitleaks findings: 0
+- RBAC checks: 8 out of 8 matched expected results
+- Unauthorized database connections: Both blocked
+
+My rebuilt evidence is saved in evidence/2026-12-09-025037/.
+
+I updated my README, control matrix, QA report, tool versions, and Gitleaks triage documentation to include my rebuild results.
+
+My first clean VM rebuild and reboot verification were successful. A second clean rebuild using my updated instructions has not yet been performed.

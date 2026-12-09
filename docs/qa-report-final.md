@@ -298,4 +298,71 @@ I also confirmed that my application uses the default ServiceAccount.
 
 My control matrix still contains 14 passing controls and 1 failing control. My final evidence is saved in `capstone/cybersecurity-governance/evidence/2026-12-09-002949/`.
 
-My rebuild on a new VM is still pending.
+My rebuild was pending at the end of Week 13. The completed rebuild results are documented below.
+
+## Final Rebuild Verification
+
+Date: December 8, 2026 (CST)
+
+Environment: Local Ubuntu Server VM
+
+Author and Tester: Kevin Vo
+
+I created a separate Ubuntu Server VM to verify that I could rebuild my environment using my repository, documentation, and scripts. I kept my original VM unchanged.
+
+### Rebuild Test Results
+
+- Kubernetes node ready: Pass
+- Application and database deployment: Pass
+- Application health endpoint: Pass
+- Prometheus and monitoring services: Pass
+- Database backup and restoration: Pass
+- All 3 original database tickets restored: Pass
+- Automated deployment every two minutes: Pass
+- Automated backup every five minutes: Pass
+- Sensitive file and log permissions: Pass
+- AppArmor persistence after reboot: Pass
+- Evidence collection under five minutes: Pass
+
+### Security Test Results
+
+- Trivy image: 54 HIGH and 0 CRITICAL findings
+- Fixable HIGH findings: 7
+- Gitleaks: 12 verified false positives and 0 unresolved findings
+- Checkov: 65 passed, 24 failed, and 0 skipped
+- Trivy configuration: 0 detected misconfigurations
+- kube-score: 9 CRITICAL configuration check groups
+- RBAC: All 8 checks matched the expected results
+- NetworkPolicy: Both unauthorized database connections were blocked
+- Branch protection: Active
+- Deployment gate: Historical PR 31 checks passed
+
+My Trivy configuration scan reported a warning about unavailable variable values. The kube-score findings are configuration recommendations rather than image vulnerabilities.
+
+### Evidence Collection
+
+My evidence collection script completed in 1 minute and 30.105 seconds, which met the five-minute requirement.
+
+My rebuilt evidence is located in:
+
+capstone/cybersecurity-governance/evidence/2026-12-09-025037/
+
+My control matrix contains 15 controls with 14 passing and 1 failing. C03 remains failed because seven HIGH vulnerabilities still have available fixes.
+
+### Rebuild Issues
+
+I encountered problems with available disk space, tool versions, the kube-score checksum filename, and the container runtime's AppArmor profile.
+
+I documented these issues and their solutions in REBUILD-GAPS.md. I also updated my README with the additional rebuild instructions.
+
+### Final QA Result
+
+I successfully rebuilt my application, infrastructure, monitoring services, and security controls on a separate VM.
+
+I restarted my rebuilt VM and confirmed that my application, database, monitoring services, and AppArmor configuration continued to work.
+
+A second clean rebuild using the updated documentation has not yet been performed.
+
+Author: Kevin Vo
+
+Tester: Kevin Vo
