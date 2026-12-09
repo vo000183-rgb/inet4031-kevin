@@ -1,0 +1,8 @@
+Trivy image exit code: 0
+Gitleaks exit code: 1
+Checkov exit code: 1
+Trivy config exit code: 0
+kube-score exit code: 1
+Tracked file check exit code: 1
+Branch protection check exit code: 0
+Deployment gate check exit code: 0

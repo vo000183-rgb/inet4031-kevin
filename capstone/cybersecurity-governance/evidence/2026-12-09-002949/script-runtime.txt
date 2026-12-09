@@ -1,0 +1,46 @@
+Running Trivy image scan
+2026-12-09T00:29:49Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-09T00:29:49Z	INFO	Detected OS	family="debian" version="13.8"
+2026-12-09T00:29:49Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-12-09T00:29:49Z	INFO	Number of language-specific files	num=1
+2026-12-09T00:29:49Z	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-09T00:29:49Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+Running Gitleaks
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m12:29AM[0m [32mINF[0m [1m57 commits scanned.[0m
+[90m12:29AM[0m [32mINF[0m [1mscanned ~7449165 bytes (7.45 MB) in 1.43s[0m
+[90m12:29AM[0m [33mWRN[0m [1mleaks found: 10[0m
+Running Checkov
+Running Trivy config scan
+Running kube-score
+Checking tracked files
+Checking workload security
+Running RBAC checks
+Running NetworkPolicy tests
+Checking branch protection
+Checking deployment gate
+Evidence saved to capstone/cybersecurity-governance/evidence/2026-12-09-002949
+Trivy image exit code: 0
+Gitleaks exit code: 1
+Checkov exit code: 1
+Trivy config exit code: 0
+kube-score exit code: 1
+Tracked file check exit code: 1
+Branch protection check exit code: 0
+Deployment gate check exit code: 0
+
+real	1m12.860s
+user	0m7.659s
+sys	0m1.125s

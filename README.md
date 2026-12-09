@@ -59,17 +59,21 @@ cd inet4031-kevin
 
 ### 3. Install the tools
 
-I follow the course wiki installation instructions in the same order as my previous labs.
+I follow the installation instructions from my previous labs in the same order.
 
-- Week 3 - Docker and Docker Compose
-- Week 4 - k3s and kubectl
-- Week 5 - OpenTofu
-- Week 6 - Helm
-- Week 7 - Cron
-- Week 10 - k6
-- Week 11 - Cybersecurity and Governance tools
+- [Week 3 - Docker and Docker Compose](https://github.com/INET4031-Labs/inet4031-week3/wiki)
+- [Week 4 - k3s and kubectl](https://github.com/INET4031-Labs/inet4031-week4/wiki)
+- [Week 5 - OpenTofu](https://github.com/INET4031-Labs/inet4031-week5/wiki)
+- [Week 6 - Helm and Prometheus](https://github.com/INET4031-Labs/inet4031-week6/wiki)
+- [Week 7 - Automated deployment and cron](https://github.com/INET4031-Labs/inet4031-week7/wiki)
+- [Week 10 - k6](https://github.com/INET4031-Labs/inet4031-week10/wiki)
+- [Cybersecurity and Governance - Security tools](https://github.com/INET4031-Labs/inet4031-track-cybersecurity-governance)
 
-I also need to configure my Kubernetes access using the Week 4 instructions.
+I follow the Local VM instructions and use sudo where required for installation.
+
+I also configure my Kubernetes access using the Week 4 instructions.
+
+I use the course's [Rebuild Guide](https://github.com/INET4031-Labs/inet4031-capstone-guide/blob/main/REBUILD.md) when setting up my new VM.
 
 ### 4. Configure OpenTofu and Docker
 

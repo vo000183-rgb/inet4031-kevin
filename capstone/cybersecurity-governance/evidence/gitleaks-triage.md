@@ -72,3 +72,22 @@ The four additional findings came from the following files:
 I checked lines 64 and 151 in both files and confirmed that the findings were related to the same public Python GPG signing fingerprint from my previous scans.
 
 I kept all of my original evidence files since these findings were false positives and did not contain any actual secrets.
+
+## Week 13 Final Rescan
+
+After committing my Week 13 work, I ran Gitleaks again to check my updated Git history.
+
+My scan results were:
+
+- Commits scanned: 57
+- Total findings: 10
+- Previously documented false positives: 10
+- Unresolved secrets: 0
+- Exit code: 1
+- Scan duration: 1.48 seconds
+
+I also scanned my newest evidence folder and found two additional false positives related to the same public Python GPG signing fingerprint.
+
+I confirmed both findings on lines 64 and 151 in `evidence/2026-12-09-002949/trivy-image.json`.
+
+My final Git history scan from this execution is saved in `evidence/2026-12-09-002949/gitleaks-report.json`.

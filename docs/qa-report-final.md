@@ -287,3 +287,15 @@ I still need to test my documentation and scripts on a new Ubuntu VM to make sur
 **Date:** December 8, 2026 (CST)
 
 **Overall Result:** My security scans and verification tests were completed on my original VM. My evidence collection script finished within five minutes, and my control matrix contains 14 passing controls and 1 failing control. My rebuild and final verification are still pending.
+
+## Week 13 Final Retest
+
+After committing my Week 13 work, I ran my evidence collection script again. My script completed in 1 minute and 12.860 seconds and created 14 evidence files.
+
+My vulnerability counts stayed the same, all 8 RBAC checks matched my predictions, and both unauthorized database connections were blocked.
+
+I also confirmed that my application uses the default ServiceAccount.
+
+My control matrix still contains 14 passing controls and 1 failing control. My final evidence is saved in `capstone/cybersecurity-governance/evidence/2026-12-09-002949/`.
+
+My rebuild on a new VM is still pending.

@@ -1,0 +1,23 @@
+2026-12-09T00:29:54Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-09T00:29:54Z	INFO	[checks-client] Using existing checks from cache	path="/home/kevin/.cache/trivy/policy/content"
+2026-12-09T00:29:55Z	INFO	[terraform scanner] Scanning root module	file_path="."
+2026-12-09T00:29:55Z	WARN	[terraform parser] Variable values were not found in the environment or variable files. Evaluating may not work correctly.	module="root" variables="flask_secret_key, postgres_db, postgres_password, postgres_user"
+2026-12-09T00:29:55Z	INFO	Detected config files	num=1
+
+Report Summary
+
+┌────────┬───────────┬───────────────────┐
+│ Target │   Type    │ Misconfigurations │
+├────────┼───────────┼───────────────────┤
+│ .      │ terraform │         0         │
+└────────┴───────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+

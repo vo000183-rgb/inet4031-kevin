@@ -356,3 +356,24 @@ I also created a README.md file at the root of my repository. I used the instruc
 My latest evidence is saved in `evidence/2026-12-08-235145/`.
 
 My next step is to rebuild my environment on a new Ubuntu VM and see if I can bring everything back up using my repository and documentation.
+
+### Final Evidence Collection
+
+After committing my Week 13 work, I ran my evidence collection script again to make sure everything was still working.
+
+My final results were:
+
+- Script runtime: 1 minute and 12.860 seconds
+- Evidence files created: 14
+- HIGH findings: 54
+- CRITICAL findings: 0
+- Findings with available fixes: 7
+- Git commits scanned: 57
+- Gitleaks false positives: 10
+- Unresolved Gitleaks findings: 0
+- RBAC checks passed: 8 out of 8
+- Unauthorized database connections blocked: 2 out of 2
+
+I also confirmed that my web application uses the default ServiceAccount and that my security configurations are still in place.
+
+My final evidence is saved in `evidence/2026-12-09-002949/`. I updated my control matrix and risk register to reference these results.
